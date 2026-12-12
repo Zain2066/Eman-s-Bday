@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe4ef">
+<title>Happy Birthday, Eman! 🎀</title>
+<style>
+  :root { --pink:#ff78aa; --deep:#b84f83; --lav:#c8b7ff; --cream:#fff9fc; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; overflow-x:hidden; color:#653b58;
+    font-family: "Trebuchet MS", system-ui, sans-serif;
+    background: radial-gradient(circle at 15% 15%, #fff 0 5%, transparent 28%),
+                linear-gradient(145deg,#ffe7f0,#f3eaff 55%,#fff4e9);
+  }
+  .wrap { width:min(920px,92%); margin:auto; padding:34px 0 48px; text-align:center; position:relative; z-index:1; }
+  .tag { display:inline-block; padding:8px 15px; border:1px solid #fff; border-radius:30px; background:#ffffff9c; font-size:.85rem; letter-spacing:.08em; }
+  h1 { margin:18px 0 8px; font-size:clamp(2.6rem,9vw,5.6rem); line-height:1.02; color:var(--deep); text-shadow:3px 4px 0 #fff; }
+  .subtitle { font-size:clamp(1rem,3vw,1.25rem); margin:0 auto 22px; max-width:560px; line-height:1.6; }
+  .cake-area { margin:18px auto 22px; height:210px; display:grid; place-items:center; }
+  .cake { position:relative; width:190px; height:125px; }
+  .plate { position:absolute; bottom:0; left:-17px; width:224px; height:17px; background:#fff; border-radius:50%; box-shadow:0 7px 0 #e8c9db; }
+  .base { position:absolute; bottom:14px; width:190px; height:75px; border-radius:12px 12px 18px 18px; background:linear-gradient(#ffb6d0,#ff8fb9); box-shadow:inset 0 -9px #ed78a5; }
+  .icing { position:absolute; bottom:74px; width:190px; height:27px; border-radius:13px 13px 8px 8px; background:#fff8fc; }
+  .drip { position:absolute; bottom:57px; left:23px; width:15px; height:25px; background:#fff8fc; border-radius:0 0 10px 10px; box-shadow:42px 4px #fff8fc, 90px -1px #fff8fc, 132px 5px #fff8fc; }
+  .candle { position:absolute; bottom:100px; left:88px; width:14px; height:44px; border-radius:5px; background:repeating-linear-gradient(135deg,#fff 0 7px,#bda8ff 7px 13px); }
+  .flame { position:absolute; top:-20px; left:2px; width:11px; height:18px; background:#ffb638; border-radius:80% 10% 80% 80%; transform:rotate(45deg); animation:flicker .7s infinite alternate; box-shadow:0 0 18px #ffc95c; }
+  @keyframes flicker { to { transform:rotate(38deg) scale(.85); opacity:.8; } }
+  .card { margin:18px auto; padding:25px clamp(18px,5vw,38px); max-width:650px; background:#ffffffc9; border:1px solid #fff; border-radius:26px; box-shadow:0 14px 40px #a76c8b20; }
+  .card h2 { color:var(--deep); margin:0 0 12px; font-size:1.5rem; }
+  .card p { line-height:1.8; margin:0; }
+  button { border:0; border-radius:999px; padding:14px 23px; margin:20px 0 8px; color:white; background:linear-gradient(110deg,#f36fa5,#a88bea); font-weight:700; font-size:1rem; cursor:pointer; box-shadow:0 8px 18px #bd79a64a; transition:transform .2s; }
+  button:hover { transform:translateY(-3px); }
+  #surprise { display:none; margin-top:12px; animation:pop .5s ease both; }
+  #surprise.show { display:block; }
+  @keyframes pop { from { opacity:0; transform:translateY(12px) scale(.97); } to { opacity:1; transform:none; } }
+  .memory { font-size:.95rem; color:#8b6680; margin-top:17px; }
+  .footer { margin-top:26px; font-size:.9rem; color:#936e87; }
+  .float { position:fixed; bottom:-35px; pointer-events:none; z-index:0; animation:rise linear forwards; opacity:.75; }
+  @keyframes rise { to { transform:translateY(-115vh) rotate(25deg); opacity:0; } }
+  .sparkle { color:#e5a23d; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="tag">A LITTLE DAY, FOR A VERY SPECIAL PERSON ✨</div>
+  <h1>Happy Birthday,<br>Eman! 🎀</h1>
+  <p class="subtitle">Today is all about you — your laughter, your kindness, and all the little things that make you wonderfully you. 💗</p>
+
+  <div class="cake-area" aria-label="A pink birthday cake with a candle">
+    <div class="cake">
+      <div class="plate"></div><div class="base"></div><div class="icing"></div><div class="drip"></div>
+      <div class="candle"><div class="flame"></div></div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>To my sister from another mother 💕</h2>
+    <p>You may not be my sister by blood, but you're definitely one of those people who make life a little more special. I'm lucky to have a sister like you. Never stop being your wonderful self. May your birthday bring you endless happiness, laughter, and beautiful memories. You deserve all the good things coming your way!</p>
+    <p style="margin-top:14px">Lots of love, always. 🌷</p>
+  </section>
+
+  <button id="surpriseBtn" type="button">Open your little surprise 🎁</button>
+  <section class="card" id="surprise" aria-live="polite">
+    <h2>One more thing, Eman… 💌</h2>
+    <p>Whenever life gets busy, remember there's someone cheering you on. Keep smiling, keep shining, and keep being the lovely person you are. Happy birthday once again! <span class="sparkle">✦</span></p>
+  </section>
+
+  <p class="memory">Make a wish, birthday girl. 🌙</p>
+  <div class="footer">Made with 💗 just for Eman</div>
+</main>
+<script>
+  const btn = document.getElementById('surpriseBtn');
+  const surprise = document.getElementById('surprise');
+  btn.addEventListener('click', () => {
+    surprise.classList.toggle('show');
+    btn.textContent = surprise.classList.contains('show') ? 'A little more love 💖' : 'Open your little surprise 🎁';
+    if (surprise.classList.contains('show')) burst();
+  });
+  const symbols = ['💗','♡','✨','🌸','💕'];
+  function burst() {
+    for (let i=0; i<24; i++) {
+      const el = document.createElement('span');
+      el.className = 'float';
+      el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+      el.style.left = Math.random()*100 + 'vw';
+      el.style.fontSize = (15 + Math.random()*18) + 'px';
+      el.style.animationDuration = (3 + Math.random()*3) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 6500);
+    }
+  }
+  setInterval(() => {
+    const el = document.createElement('span');
+    el.className = 'float';
+    el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.fontSize = (13 + Math.random()*13) + 'px';
+    el.style.animationDuration = (6 + Math.random()*4) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 10500);
+  }, 900);
+</script>
+</body>
+</html>
